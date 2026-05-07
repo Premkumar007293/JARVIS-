@@ -1,0 +1,53 @@
+:root {
+  --iron-red: #A70000;
+  --iron-gold: #FFD700;
+  --arc-blue: #00D2FF;
+  --bg-dark: #080808;
+  --bg-light: #e0e0e0;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 215, 0, 0.2); /* Gold border */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme='light'] {
+  --bg-dark: #f0f0f0;
+  --glass: rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(167, 0, 0, 0.2);
+  color: #1a1a1a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-dark);
+  color: white;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme='light'] body {
+  color: #1a1a1a;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}

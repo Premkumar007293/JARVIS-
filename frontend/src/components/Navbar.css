@@ -1,0 +1,203 @@
+/* ─── JARVIS NAVBAR — STARK INDUSTRIES ─── */
+
+.navbar {
+  width: 100%;
+  height: 70px;
+  background: rgba(4, 4, 6, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  color: white;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255,215,0,0.08);
+}
+
+/* ── LEFT SIDE ── */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-orb {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.brand-orb::before,
+.brand-orb::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.brand-orb::before {
+  width: 14px; height: 14px;
+  background: var(--arc-blue);
+  box-shadow: 0 0 20px var(--arc-blue), 0 0 40px rgba(0,210,255,0.4);
+  animation: orbPulse 2.5s ease-in-out infinite;
+}
+
+.brand-orb::after {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(0,210,255,0.2);
+  animation: orbRing 2.5s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%,100% { transform: translate(-50%,-50%) scale(0.9); opacity:0.8; }
+  50%     { transform: translate(-50%,-50%) scale(1.1); opacity:1; }
+}
+@keyframes orbRing {
+  0%,100% { transform: translate(-50%,-50%) scale(0.8); opacity:0.2; }
+  50%     { transform: translate(-50%,-50%) scale(1.4); opacity:0; }
+}
+
+.brand h2 {
+  font-size: 22px;
+  letter-spacing: 6px;
+  margin: 0;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff 20%, var(--iron-gold) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(255,215,0,0.35));
+}
+
+/* ── NAV LINKS ── */
+.navbar-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.5);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.25s;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.04);
+}
+
+.nav-link.active {
+  color: var(--iron-gold);
+  background: rgba(167,0,0,0.18);
+  border-color: rgba(255,215,0,0.3);
+  box-shadow: 0 0 20px rgba(167,0,0,0.15);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 20%; right: 20%;
+  height: 2px;
+  background: var(--iron-gold);
+  border-radius: 2px;
+  box-shadow: 0 0 6px var(--iron-gold);
+}
+
+/* ── RIGHT SIDE ── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.3);
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 700;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.nav-status.active {
+  color: var(--arc-blue);
+  background: rgba(0,210,255,0.07);
+  border-color: rgba(0,210,255,0.3);
+  box-shadow: 0 0 15px rgba(0,210,255,0.12);
+}
+
+.nav-status:hover { opacity: 0.8; }
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+.user-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--iron-gold);
+  letter-spacing: 1px;
+}
+
+.logout-icon-btn {
+  background: rgba(167,0,0,0.15);
+  border: 1px solid rgba(167,0,0,0.4);
+  color: #ff6b6b;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-icon-btn:hover {
+  background: var(--iron-red);
+  color: white;
+  border-color: var(--iron-red);
+  transform: rotate(180deg);
+  box-shadow: 0 0 20px rgba(167,0,0,0.5);
+}
+
+@media (max-width: 900px) {
+  .nav-link span, .user-name { display: none; }
+  .navbar-left { gap: 20px; }
+  .navbar { padding: 0 16px; }
+}
